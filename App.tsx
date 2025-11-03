@@ -5,34 +5,42 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+
+import { StatusBar, StyleSheet, useColorScheme } from 'react-native';
+import {SafeAreaProvider,} from 'react-native-safe-area-context';
+import AppNavigator from "./src/Navigator/AppNavigator";
+import {QueryClient} from '@tanstack/react-query';
+import {PersistQueryClientProvider} from "@tanstack/react-query-persist-client/src/PersistQueryClientProvider";
+import {asyncStoragePersister} from "./src/Components/Storage";
+
+
+const queryClient = new QueryClient({
+    defaultOptions: {
+        queries: {
+            gcTime: 1000 * 60 * 60 * 24, // 24 hours
+        },
+    },
+})
+
+
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
     <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+        <PersistQueryClientProvider client={queryClient} persistOptions={{ persister: asyncStoragePersister }}
+                                    onSuccess={() => {
+                                        console.log('缓存恢复成功')
+                                    }}
+                                    onError={(error) => {
+                                        console.log('缓存恢复失败:', error);
+                                        // 可以在这里实现错误恢复逻辑
+                                    }}>
+          <StatusBar barStyle={'light-content'} />
+          <AppNavigator />
+        </PersistQueryClientProvider>
     </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
   );
 }
 
