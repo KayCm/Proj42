@@ -2,6 +2,7 @@ import {ImageBackground, ScrollView, StyleSheet, Text, TouchableOpacity, View} f
 import {useSafeAreaInsets} from "react-native-safe-area-context";
 import GStyles, {appSize} from "../../Components/GStyles";
 import {BlurView} from "@react-native-community/blur";
+import FlyAnimation from "../../Resources/Lotties/FlyAnimation";
 
 
 function IndexView(props:any) {
@@ -10,12 +11,16 @@ function IndexView(props:any) {
 
     const insets = useSafeAreaInsets();
     return(<ImageBackground source={require('../../Resources/bg1.png')} style={[GStyles.ph12,GStyles.ac,{flex:1,paddingTop:insets.top}]}>
+
+        <FlyAnimation style={{}} />
+
         <BlurView
             style={{position: "absolute", top: 0, left: 0, bottom: 0, right: 0}}
             blurType="dark"
-            blurAmount={6}
+            blurAmount={5}
             reducedTransparencyFallbackColor="red"
         />
+
 
         <View style={[GStyles.row,GStyles.ac,GStyles.ph12,GStyles.jcBetween,{width:'100%',height:appSize(44)}]}>
 
