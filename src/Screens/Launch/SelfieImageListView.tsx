@@ -4,18 +4,22 @@ import {ImageBackground, Text, TouchableOpacity, View} from "react-native";
 import DataList from "../../Components/DataList";
 import FastImage from "@d11/react-native-fast-image";
 import {useEffect, useState} from "react";
+import {useNavigation} from "@react-navigation/core";
 
 function SelfieImageListView(props) {
 
     const insets = useSafeAreaInsets(); // npx @react-native-community/cli init AwesomeProject
 
-    const [type,setType] = useState('')
+    const navigation = useNavigation();
 
     const [PREFIX_URL,setPREFIX_URL] = useState('')
 
+    console.log(props?.route?.params?.type)
     console.log(props?.route?.params?.prefix)
 
     useEffect(()=>{
+
+        navigation.setOptions({title:props?.route?.params?.type.toUpperCase()})
 
         if (props?.route?.params?.prefix){
             setPREFIX_URL(props?.route?.params?.prefix)
@@ -30,11 +34,12 @@ function SelfieImageListView(props) {
 
     function renderRow(item) {
 
+
         if (item.item == null){
             return null
         }
 
-        const IMG_PREFIX = PREFIX_URL+"/images/";
+        const IMG_PREFIX = PREFIX_URL;
 
         return(<TouchableOpacity onPress={()=>{
             props.navigation.push('SelfieImageDetail',{param:item.item,prefix:PREFIX_URL})
@@ -58,7 +63,7 @@ function SelfieImageListView(props) {
     }
 
     return(<ImageBackground source={require('../../Resources/bg.png')} style={[GStyles.ph12,GStyles.ac,{flex:1,paddingBottom:insets.bottom}]}>
-        <DataList renderRow={renderRow} Category={type} URL={PREFIX_URL+"/imgs"}/>
+        <DataList renderRow={renderRow} Category={props?.route?.params?.type} URL={PREFIX_URL+"/imgs"}/>
     </ImageBackground>)
 }
 

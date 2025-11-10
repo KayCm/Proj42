@@ -22,20 +22,20 @@ function IndexView(props:any) {
         />
 
 
-        <View style={[GStyles.row,GStyles.ac,GStyles.ph12,GStyles.jcBetween,{width:'100%',height:appSize(44)}]}>
+        {/*<View style={[GStyles.row,GStyles.ac,GStyles.ph12,GStyles.jcBetween,{width:'100%',height:appSize(44)}]}>*/}
 
-            <TouchableOpacity>
-                <Text style={{fontSize:14,color:'#fff'}}>Func1</Text>
-            </TouchableOpacity>
+        {/*    <TouchableOpacity>*/}
+        {/*        <Text style={{fontSize:14,color:'#fff'}}>Func1</Text>*/}
+        {/*    </TouchableOpacity>*/}
 
-            <TouchableOpacity>
-                <Text style={{fontSize:14,color:'#fff'}}>Func2</Text>
-            </TouchableOpacity>
+        {/*    <TouchableOpacity>*/}
+        {/*        <Text style={{fontSize:14,color:'#fff'}}>Func2</Text>*/}
+        {/*    </TouchableOpacity>*/}
 
-            <TouchableOpacity>
-                <Text style={{fontSize:14,color:'#fff'}}>Func3</Text>
-            </TouchableOpacity>
-        </View>
+        {/*    <TouchableOpacity>*/}
+        {/*        <Text style={{fontSize:14,color:'#fff'}}>Func3</Text>*/}
+        {/*    </TouchableOpacity>*/}
+        {/*</View>*/}
 
 
 

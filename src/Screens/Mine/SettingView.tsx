@@ -13,7 +13,10 @@ function SettingView(props:any) {
     const [servList,setServList] = useState([])
 
     useEffect(()=>{
-        setServList(JSON.parse(mmkvStorage.getItem('servList')))
+        const listStr = mmkvStorage.getItem('servList')
+        if (listStr){
+            setServList(JSON.parse(listStr as string))
+        }
     },[])
 
 
@@ -40,10 +43,10 @@ function SettingView(props:any) {
 
         <TextInput onChangeText={text => {
             setServName(text)
-        }} value={servName} style={{marginTop:appSize(5),color:'#000000',backgroundColor:"#ffffff",width:'100%',height:appSize(24),borderRadius:appSize(2),paddingHorizontal:appSize(6)}}  placeholder={'Name'}/>
+        }} value={servName} style={{marginTop:appSize(5),fontSize:13,color:'#000000',backgroundColor:"#ffffff",width:'100%',height:appSize(44),borderRadius:appSize(2),paddingHorizontal:appSize(6)}}  placeholder={'Name'}/>
         <TextInput onChangeText={text => {
             setServAddress(text)
-        }} value={servAddress} style={{marginTop:appSize(8),color:'#000000',backgroundColor:"#ffffff",width:'100%',height:appSize(24),borderRadius:appSize(2),paddingHorizontal:appSize(6)}}  placeholder={'Server'}/>
+        }} value={servAddress} style={{marginTop:appSize(8),color:'#000000',backgroundColor:"#ffffff",width:'100%',height:appSize(44),borderRadius:appSize(2),paddingHorizontal:appSize(6)}}  placeholder={'Server'}/>
 
         <TouchableOpacity onPress={()=>{
 
@@ -64,14 +67,21 @@ function SettingView(props:any) {
         <View style={{marginTop:appSize(20),width:'100%',gap:appSize(10)}}>
             {servList.map((value, index, array)=>{
                 const {name,serverAdress} = value
-                return(<TouchableOpacity style={[GStyles.jc,{backgroundColor:'#fff',gap:appSize(2.5),borderRadius:appSize(2.5),width:'100%',height:appSize(44),paddingHorizontal:appSize(10)}]} onPress={()=>{
-                    const newList = delWithName(servList,name)
-                    setServList(newList)
-                    mmkvStorage.setItem("servList",JSON.stringify(newList))
-                }}>
-                    <Text>{name}</Text>
-                    <Text>{serverAdress}</Text>
-                </TouchableOpacity>)
+                return(<View key={"btn"+index} style={[GStyles.jcBetween,GStyles.row,GStyles.ac,{backgroundColor:'#fff',gap:appSize(2.5),borderRadius:appSize(2.5),width:'100%',height:appSize(64),paddingHorizontal:appSize(10)}]} >
+                    <View>
+                        <Text>{name}</Text>
+                        <Text>{serverAdress}</Text>
+                    </View>
+
+
+                    <TouchableOpacity onPress={()=>{
+                        const newList = delWithName(servList,name)
+                        setServList(newList)
+                        mmkvStorage.setItem("servList",JSON.stringify(newList))
+                    }}>
+                        <Text>Delete</Text>
+                    </TouchableOpacity>
+                </View>)
             })}
         </View>
 

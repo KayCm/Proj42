@@ -35,7 +35,7 @@ function SelfieImageDetailView(props) {
                         <View style={[GStyles.jc,GStyles.ac,{right:0,position:"absolute",zIndex:99,backgroundColor:'#ffffff50',width:20,height:20,borderBottomLeftRadius:appSize(5)}]}>
                             <Text style={{fontSize:12,color:'#fff'}}>{index+1}</Text>
                         </View>
-                        <AutoImage width={WINDOW_WIDTH-appSize(24)} imgUrl={prefixUrl+"/images/"+props.route.params.param.image_paths+(index+1)+'.jpg'} />
+                        <AutoImage width={WINDOW_WIDTH-appSize(24)} imgUrl={prefixUrl+props.route.params.param.image_paths+(index+1)+'.jpg'} />
                     </View>)
                 })}
             </View>
