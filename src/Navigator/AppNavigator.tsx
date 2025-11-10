@@ -7,6 +7,7 @@ import SelfieImageListView from "../Screens/Launch/SelfieImageListView";
 import SelfieImageDetailView from "../Screens/Launch/SelfieImageDetailView";
 import {BlurView} from "@react-native-community/blur";
 import {StyleSheet} from "react-native";
+import SettingView from "../Screens/Mine/SettingView";
 
 
 export default function AppNavigator() {
@@ -20,6 +21,7 @@ export default function AppNavigator() {
                 <Stack.Screen name="Profile" component={ProfileView} options={{headerShown:true,animation:'slide_from_right',headerBackButtonDisplayMode: "minimal",headerBackTitle:'',}} />
                 <Stack.Screen name="SelfieImageList" component={SelfieImageListView} options={{headerBackground: () => (<BlurView tint="dark" intensity={100} style={StyleSheet.absoluteFill}/>),headerShown:true,headerTitleAlign:'center',animation:'slide_from_right',headerBackButtonDisplayMode: "minimal",title:'Selfie',}} />
                 <Stack.Screen name="SelfieImageDetail" component={SelfieImageDetailView} options={{headerBackground: () => (<BlurView tint="dark" intensity={100} style={StyleSheet.absoluteFill}/>),headerShown:true,headerTitleAlign:'center',animation:'slide_from_right',headerBackButtonDisplayMode: "minimal",title:'Selfie',}} />
+                <Stack.Screen name="Setting" component={SettingView} options={{headerBackground: () => (<BlurView tint="dark" intensity={100} style={StyleSheet.absoluteFill}/>),headerShown:true,headerTitleAlign:'center',animation:'slide_from_right',headerBackButtonDisplayMode: "minimal",title:'Settings',}} />
             </Stack.Group>
         </Stack.Navigator>
     </NavigationContainer>)

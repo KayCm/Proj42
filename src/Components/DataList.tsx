@@ -1,16 +1,19 @@
 import {useInfiniteQuery, useQueryClient} from "@tanstack/react-query";
-import {View, Text, ActivityIndicator, Image,RefreshControl} from "react-native";
+import {View, ActivityIndicator,RefreshControl} from "react-native";
 import { FlashList } from '@shopify/flash-list';
 import axios from "axios";
+// import * as console from "console";
 
-const fetchPopularMovies = (pageParam=1) => {
-    const url = 'https://www.kylinbuy.cn/fast-api/indx/api/getHotProductInfoList?beginPage='+pageParam+'&pageSize=10';
+const fetchPopularMovies = (URL,pageParam=1,Category) => {
+    // const url = 'https://www.kylinbuy.cn/fast-api/indx/api/getHotProductInfoList?beginPage='+pageParam+'&pageSize=10';
+    const url = URL+'?page='+pageParam+'&size=10&c='+Category;
+
     console.log(url)
+
     const promise = new Promise((resolve, reject) => {
         axios.get(url, null).then(function (response) {
-            console.log(response.data.data.rows)
-            response.data.data.page = pageParam
-            resolve(response.data.data)
+            response.data.page = pageParam
+            resolve(response.data)
         }).catch(function (error) {
             reject(error);
         }).finally(function () {
@@ -22,9 +25,9 @@ const fetchPopularMovies = (pageParam=1) => {
 
 function DataList(props:any) {
 
-    const queryKey = "goodsList";
+    const {renderRow,Category="Digest",URL=''} = props
 
-    const {renderRow} = props
+    const queryKey = Category+"List";
 
     const queryClient = useQueryClient()
 
@@ -32,14 +35,14 @@ function DataList(props:any) {
         useInfiniteQuery({
             queryKey: [queryKey],
             initialPageParam: 1,
-            queryFn: ({ pageParam = 1 }) => fetchPopularMovies(pageParam),
+            queryFn: ({ pageParam = 1 }) => fetchPopularMovies(URL,pageParam,Category),
             getNextPageParam: (lastPage) => {
                 if (lastPage.page < lastPage.total) {
                     return lastPage.page + 1;
                 }
                 return 1;
             },
-            staleTime: 1000 * 60 * 1, // 5分钟内认为数据是新鲜的
+            staleTime: 1000 * 60 * 30, // 5分钟内认为数据是新鲜的
             cacheTime: 1000 * 60 * 60, // 缓存保留1小时
             refetchOnWindowFocus: true, // 应用聚焦时重新验证
             refetchOnReconnect: true, // 网络恢复时重新验证
@@ -47,14 +50,6 @@ function DataList(props:any) {
 
     if (isLoading)return null
 
-    // const renderMovie = ({ item }) => {
-    //
-    //     return(<View style={{height:200,borderWidth:0.5,flexDirection:'row',alignItems:'center',paddingHorizontal:20,gap:10}}>
-    //         <Image source={{uri:item.pic_path}} style={{height:80,width:80}} />
-    //         <Text>{item.subjectCn}</Text>
-    //     </View>)
-    //
-    // };
 
     if (isLoading) {
         return (
@@ -67,7 +62,7 @@ function DataList(props:any) {
     return (<View style={{flex:1,width:'100%'}}>
             <FlashList
                 showsVerticalScrollIndicator={false}
-                data={data?.pages.flatMap(page => page.rows) || []}
+                data={data?.pages.flatMap(page => page.posts) || []}
                 // keyExtractor={(item) => item.id.toString()}
                 renderItem={renderRow}
                 refreshControl={<RefreshControl refreshing={isLoading}
